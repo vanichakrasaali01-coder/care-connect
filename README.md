@@ -33,10 +33,9 @@ The Express health endpoint is at <http://localhost:3001/api/health>. `npm run b
 
 The repository includes a GitHub Actions workflow that builds and publishes the Vite website when changes are pushed to `main`.
 
-1. In GitHub, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source.
+1. Push to `main` or run the **Deploy CareConnect to GitHub Pages** workflow from the Actions tab. It attempts to enable Pages automatically; if repository settings block that, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source.
 2. To enable shared Supabase accounts/data, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` under **Settings → Secrets and variables → Actions → New repository secret**. Never add a service-role key.
 3. Run [`supabase/schema.sql`](supabase/schema.sql) in the Supabase SQL Editor and add the GitHub Pages URL to Supabase Authentication → URL Configuration → Site URL and Redirect URLs.
-4. Push to `main` or run the **Deploy CareConnect to GitHub Pages** workflow from the Actions tab.
 
 The public URL is <https://vanichakrasaali01-coder.github.io/care-connect/>. Without the Supabase secrets, it runs in local demo mode and each browser has separate data. The Express API is not part of this static Pages deployment; the frontend uses Supabase directly.
 
